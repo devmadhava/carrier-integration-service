@@ -95,24 +95,18 @@ Since real API credentials weren't provided, everything talks to a **mock client
 ---
 
 ## Usage
-The playground.ts file demonstrates multiple scenarios including success and error cases. Acting as a manual Test for the Rate Service.
+
+There's no build step. The project runs TypeScript directly using `ts-node`, so you can execute things without compiling to JS first.
 
 ### Quick Test (Playground)
 
-There's a `playground.ts` file that acts as manual integration testing for the Rate Service:
+The `playground.ts` file demonstrates multiple scenarios including success and error cases, acting as a manual test for the Rate Service. Just run:
 
-```typescript
-import { getRates } from "./services/rate/rate.service";
-
-const rates = await getRates({
-    origin: { postalCode: "10001", countryCode: "US" },
-    destination: { postalCode: "90001", countryCode: "US" },
-    weight: 2,
-    unit: "lbs",
-});
-
-console.log("Rates:", rates);
+```bash
+npm run play
 ```
+
+This uses `ts-node` under the hood to execute `playground.ts` directly. It runs through valid requests, invalid weight, missing postal codes, etc. and prints the results.
 
 ### Programmatic Usage
 
@@ -121,11 +115,11 @@ import { getRates } from "./services/rate/rate.service";
 
 // Basic request
 const rates = await getRates({
-    origin: { postalCode: "10001", countryCode: "US" },
-    destination: { postalCode: "90001", countryCode: "US" },
-    weight: 5,
-    unit: "lbs",
-    service: "ground",
+   origin: { postalCode: "10001", countryCode: "US" },
+   destination: { postalCode: "90001", countryCode: "US" },
+   weight: 5,
+   unit: "lbs",
+   service: "ground",
 });
 
 // Returns normalized Rate[]
@@ -234,8 +228,12 @@ That's it. No changes to existing UPS logic, no changes to the generic types or 
 ## Tech Stack
 
 - **TypeScript** - type safety across the board
+- **ts-node** - run TypeScript directly, no build step needed
 - **Jest + ts-jest** - testing framework
+- **dotenv** - loads `.env` variables at runtime
 - **Node.js** - runtime
+
+There's intentionally no build/compile step. Everything runs through `ts-node` (for `npm run play`) or `ts-jest` (for `npm test`). No `dist/` folder, no `tsc` — just run and go.
 
 No external HTTP libraries are used since everything is mocked. In a real setup, you'd plug in something like `axios` or a `fetch` wrapper in the `infra/` layer.
 

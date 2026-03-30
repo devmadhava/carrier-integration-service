@@ -27,7 +27,7 @@ async function run() {
     // Expected: ValidationError (weight must be > 0)
     // --------------------------------------------
     try {
-        console.log("\nScenario 2: Invalid weight");
+        console.log("\n\nScenario 2: Invalid weight");
         const rates = await getRates({
             origin: { postalCode: "10001", countryCode: "US" },
             destination: { postalCode: "90001", countryCode: "US" },
@@ -45,8 +45,7 @@ async function run() {
     // Expected: ValidationError
     // --------------------------------------------
     try {
-        console.log("\n➡️ Scenario 3: Missing destination postal code");
-
+        console.log("\n\nScenario 3: Missing destination postal code");
         const rates = await getRates({
             origin: { postalCode: "10001", countryCode: "US" },
             destination: { postalCode: "", countryCode: "US" },
@@ -59,7 +58,25 @@ async function run() {
         console.error("Error:", error);
     }
 
-    console.log("\Playground execution complete.");
+    // --------------------------------------------
+    // Scenario 4: Valid request (should succeed)
+    // Expected: Array of rates with price, service, etc.
+    // --------------------------------------------
+    try {
+        console.log("\n\nScenario 4: Valid request");
+        const rates = await getRates({
+            origin: { postalCode: "10001", countryCode: "US" },
+            destination: { postalCode: "90001", countryCode: "US" },
+            weight: 2,
+            unit: "lbs",
+        });
+
+        console.log("Result:", rates);
+    } catch (error) {
+        console.error("Error:", error);
+    }
+
+    console.log("\n\nPlayground execution complete.");
 }
 
 run();

@@ -1,5 +1,7 @@
 // Utility to read and validate required UPS environment variables at runtime
 // Fail quickly and gracefully if any required config is missing
+import "dotenv/config";
+
 export const getEnv = () => {
     const {
         UPS_CLIENT_ID,
