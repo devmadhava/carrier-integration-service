@@ -11,5 +11,7 @@ export const getRates = async (req: RateRequest): Promise<Rate[]> => {
     // Like if req.carrier === 'UPS' then call getUPSRates
     // if req.carrier === 'FedEx' then call getFedExRates
     // But since we only have a UPS for now we will just call getUPSRates
+
+    // Here we are giving responsibility of chosing carriers to service layer but there are many other methods
     return getUPSRates(req);
 }

@@ -1,7 +1,7 @@
-// Generic Request
-// This can be mapped / translated to carrier specific requests
+// Generic request/response models used across all carriers
+// These act as a common contract and are mapped to/from carrier-specific formats
 
-// Services are classified as 'ground' | 'express' | 'priority'
+// Supported service levels (normalized across carriers)
 export type ServiceLevel = 'ground' | 'express' | 'priority';
 
 export interface Address {
@@ -14,16 +14,20 @@ export interface RateRequest {
     destination: Address;
     weight: number;
     unit: 'lbs' | 'kg';
-    // Optional Service level - defaults to carrier specific default
+    // Optional service preference
+    // If not provided, carrier default service will be used
+    // [UPS choses default - GROUND]
     service?: ServiceLevel;
 }
 
-// Generic Response
-// This can be mapped / translated from carrier specific responses
-
+// Generic rate response returned by all carriers after mapping
 export interface Rate {
+    // Normalized service level (mapped from carrier-specific service codes)
     service: ServiceLevel;
+    // Price in the carrier's currency
     price: number;
+    // Currency code
     currency: string;
-    estimatedDays: number;
+    // Estimated transit days (can be null if not provided by carrier - ups has null option)
+    estimatedDays: number | null;
 }

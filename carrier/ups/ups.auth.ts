@@ -2,6 +2,7 @@
 // and stored securely (e.g., in-memory store, secure storage, or a vault).
 // For this mock implementation, we keep it simple and store it as a plain string.
 
+import { getEnv } from "../../config/env";
 import { mockFetchUPSToken } from "./ups.mock-client";
 
 // In production, this would be a real OAuth token flow using client credentials.
@@ -17,11 +18,18 @@ export const getUPSAccessToken = async () => {
     // Use secret key to authenticate
     // Return access token]
 
+    // Get required env
+    const { UPS_CLIENT_ID, UPS_CLIENT_SECRET } = getEnv();
+
     const now = Date.now();
 
     // If a valid (non-expired) token exists in memory, reuse it
     if (cachedToken && tokenExpiry && now < tokenExpiry) {
         return cachedToken;
+    }
+
+    if (!UPS_CLIENT_ID || !UPS_CLIENT_SECRET) {
+        throw new Error("Invalid UPS credentials");
     }
 
     // Otherwise, fetch a new token from the mock API
