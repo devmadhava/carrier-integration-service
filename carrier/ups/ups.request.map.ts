@@ -1,4 +1,4 @@
-// Map Generic RateRequest in services/rate/rate.types.ts to UPS specicfic UPSRateRequest
+// Maps a generic RateRequest (services layer) to UPS-specific UPSRateRequest format
 
 import { RateRequest } from "../../services/rate/rate.types";
 import { unitMap } from "./ups.helper";
@@ -23,8 +23,10 @@ export const mapToUPSRateRequest = (req: RateRequest): UPSRateRequest => {
                 Package: {
                     PackageWeight: {
                         UnitOfMeasurement: {
+                            // Map internal unit representation to UPS-supported unit codes
                             Code: unitMap[req.unit]
                         },
+                        // UPS API expects weight as a string value
                         Weight: req.weight.toString()
                     }
                 }

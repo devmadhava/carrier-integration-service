@@ -1,14 +1,10 @@
-// Validate Request parameters
-
+// Validates UPS-specific request parameters before sending to external API
 import { ValidationError } from "../../errors/errors";
 import { UPSRateRequest } from "./ups.types";
 
-// While there is a risk for duplication of code since we are validating 
-// the same parameters in rate.validate.ts
-// It is necessary to validate the parameters here as well
-// Because the parameters are specific to UPS
-// Furthermore if the developer forgets to use Generic rate request
-// validation this will act as a safety net
+// Some validation overlaps with generic rate validation (rate.validate.ts).
+// This is intentional — UPS has provider-specific constraints that must be enforced here.
+// It also acts as a defensive layer in case upstream validation is skipped.
 export const validateUPSRequest = (req: UPSRateRequest) => {
     const shipment = req?.RateRequest?.Shipment;
 
